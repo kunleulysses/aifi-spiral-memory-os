@@ -1,10 +1,6 @@
 import AIFiCreatureCore
 import Foundation
 
-let simulation = CreatureSimulation()
-let gentle = simulation.run(name: "Astra", events: CreatureSimulation.gentleExplorerEvents, days: 24)
-let repaired = simulation.run(name: "Noct", events: CreatureSimulation.chaoticRepairEvents, days: 24)
-
 func printSummary(_ state: PetState) {
     print("== \(state.name) ==")
     print("stage:", state.lifeStage.rawValue)
@@ -19,6 +15,31 @@ func printSummary(_ state: PetState) {
     print()
 }
 
-printSummary(gentle)
-printSummary(repaired)
-print("critical capabilities live:", CreatureCapabilityManifest.verticalSlice.allCriticalLive)
+func runSimulation() {
+    let simulation = CreatureSimulation()
+    let gentle = simulation.run(name: "Astra", events: CreatureSimulation.gentleExplorerEvents, days: 24)
+    let repaired = simulation.run(name: "Noct", events: CreatureSimulation.chaoticRepairEvents, days: 24)
+
+    printSummary(gentle)
+    printSummary(repaired)
+    print("critical capabilities live:", CreatureCapabilityManifest.verticalSlice.allCriticalLive)
+}
+
+let arguments = Array(CommandLine.arguments.dropFirst())
+let usage = "Usage: aifi-creature-demo [--replay <scenario.json>]"
+
+if arguments.isEmpty {
+    runSimulation()
+} else if arguments == ["--help"] || arguments == ["-h"] {
+    print(usage)
+} else if arguments.count == 2 && arguments[0] == "--replay" {
+    do {
+        try replayRollout(at: URL(fileURLWithPath: arguments[1]))
+    } catch {
+        FileHandle.standardError.write(Data("Replay failed: \(error)\n".utf8))
+        exit(EXIT_FAILURE)
+    }
+} else {
+    FileHandle.standardError.write(Data((usage + "\n").utf8))
+    exit(EXIT_FAILURE)
+}

@@ -1,0 +1,45 @@
+{
+  "module": {"id": "room-song", "version": 2, "type": "room_event", "permissions": ["creature.write_room"], "declaredEvents": ["comfort"], "expectedGameTruthImpact": 0.5, "rollbackTrigger": {"metric": "stress_delta", "threshold": 0.2, "comparison": ">"}, "parameters": {}, "createdAt": "2026-01-01T00:00:00Z"},
+  "batches": [
+    {
+      "name": "Earlier release earns positive feedback",
+      "labels": [
+        {"moduleId": "room-song", "moduleVersion": 1, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false},
+        {"moduleId": "room-song", "moduleVersion": 1, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false},
+        {"moduleId": "room-song", "moduleVersion": 1, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false}
+      ]
+    },
+    {
+      "name": "A legacy observation has no version",
+      "labels": [
+        {"moduleId": "room-song", "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false}
+      ]
+    },
+    {
+      "name": "Two good outcomes for v2",
+      "labels": [
+        {"moduleId": "room-song", "moduleVersion": 2, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false},
+        {"moduleId": "room-song", "moduleVersion": 2, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false}
+      ]
+    },
+    {
+      "name": "Stress rises in the next session",
+      "labels": [
+        {"moduleId": "room-song", "moduleVersion": 2, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.18, "explicitLike": false, "crashFree": true, "rollbackTriggered": false}
+      ]
+    },
+    {
+      "name": "Two more good sessions reach 4 of 5",
+      "labels": [
+        {"moduleId": "room-song", "moduleVersion": 2, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false},
+        {"moduleId": "room-song", "moduleVersion": 2, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": true, "crashFree": true, "rollbackTriggered": false}
+      ]
+    },
+    {
+      "name": "A v2 rollback is recorded",
+      "labels": [
+        {"moduleId": "room-song", "moduleVersion": 2, "engagementDelta": 0.2, "affectionDelta": 0.1, "boredomDelta": 0, "stressDelta": 0.02, "explicitLike": false, "crashFree": true, "rollbackTriggered": true}
+      ]
+    }
+  ]
+}
