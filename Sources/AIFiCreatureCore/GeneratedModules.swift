@@ -72,6 +72,8 @@ public struct GeneratedCreatureModule: Codable, Equatable, Identifiable, Sendabl
 
 public struct GameTruthLabel: Codable, Equatable, Sendable {
     public var moduleId: String
+    /// Missing on historical records whose module version cannot be established.
+    public var moduleVersion: Int?
     public var engagementDelta: Double
     public var affectionDelta: Double
     public var boredomDelta: Double
@@ -82,6 +84,7 @@ public struct GameTruthLabel: Codable, Equatable, Sendable {
 
     public init(
         moduleId: String,
+        moduleVersion: Int = 1,
         engagementDelta: Double,
         affectionDelta: Double,
         boredomDelta: Double,
@@ -91,6 +94,7 @@ public struct GameTruthLabel: Codable, Equatable, Sendable {
         rollbackTriggered: Bool
     ) {
         self.moduleId = moduleId
+        self.moduleVersion = moduleVersion
         self.engagementDelta = engagementDelta
         self.affectionDelta = affectionDelta
         self.boredomDelta = boredomDelta
@@ -162,7 +166,7 @@ public struct CreatureCanaryRolloutManager: Sendable {
     public init() {}
 
     public func decide(module: GeneratedCreatureModule, labels: [GameTruthLabel]) -> CanaryDecision {
-        let relevant = labels.filter { $0.moduleId == module.id }
+        let relevant = labels.filter { $0.moduleId == module.id && $0.moduleVersion == module.version }
         guard relevant.count >= 3 else {
             return CanaryDecision(stage: .testPetsOnly, allowedForLivePets: false, reason: "insufficient_game_truth_labels")
         }

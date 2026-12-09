@@ -1,8 +1,21 @@
 # AI-Fi Spiral Memory OS
 
-AI-Fi Spiral Memory OS is a Qwen-powered memory agent that turns real-world outcomes into evolving behavior, corrective pressure, and self-improving system DNA.
+A Swift simulation turns a creature's treatment history into changes in mood, appearance, and its room. A separate Node backend can ask Qwen for proposed events. The Swift package runs its simulation and tests locally without an account.
 
-This repository is a hackathon-safe, finance-isolated vertical slice of the broader AI-Fi architecture. It demonstrates persistent memory, outcome labeling, anti-pattern formation, module validation, and governed self-improvement without exposing live trading systems, credentials, or production infrastructure.
+## Try the core in five minutes
+
+With Swift 6 on macOS 14 or later, run these commands from the repository root.
+
+```sh
+swift test
+swift run aifi-creature-demo
+```
+
+The demo applies two treatment histories, advances each creature by 24 days, and prints both adults. In the verified run Astra became a Radiant Cartographer and Noct an Unwritten Familiar. Compare the two event sequences with the transition code to see where the outcomes diverge. [Simulation inputs](Sources/AIFiCreatureCore/Simulation.swift) · [State transitions](Sources/AIFiCreatureCore/CreatureEvolutionEngine.swift)
+
+## One engineering decision to inspect
+
+Can feedback for an earlier module release qualify its successor? The rollout evaluator matches both module ID and version before counting outcomes. A saved record without a version still decodes and stays out of rollout decisions. The regression suite exercises earlier-release approval, rollback isolation, and legacy records. [Rollout evaluator](Sources/AIFiCreatureCore/GeneratedModules.swift) · [Regression tests](Tests/AIFiCreatureCoreTests/CanaryEvidenceTests.swift)
 
 ## Hackathon Track
 
