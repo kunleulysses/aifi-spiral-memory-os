@@ -17,6 +17,24 @@ The demo applies two treatment histories, advances each creature by 24 days, and
 
 Can feedback for an earlier module release qualify its successor? The rollout evaluator matches both module ID and version before counting outcomes. A saved record without a version still decodes and stays out of rollout decisions. The regression suite exercises earlier-release approval, rollback isolation, and legacy records. [Rollout evaluator](Sources/AIFiCreatureCore/GeneratedModules.swift) · [Regression tests](Tests/AIFiCreatureCoreTests/CanaryEvidenceTests.swift)
 
+### Replay a release decision
+
+A room-song update is waiting to roll out. Its previous version already earned three good reviews. Give both versions' observations to the real Swift evaluator and watch what it does.
+
+```sh
+swift run aifi-creature-demo --replay docs/examples/canary-rollout.json
+```
+
+| Feedback available for version 2 | Decision |
+| --- | --- |
+| Three good outcomes for version 1, followed by one record with no version | Test pets only |
+| Two good outcomes for version 2 | Test pets only |
+| A third session raises stress | Hold |
+| Two more good sessions bring the positive share to 4 of 5 | Expand |
+| The next observation records a version 2 rollback | Roll back |
+
+The [scenario file](docs/examples/canary-rollout.json) contains synthetic observations. To try a counterfactual, change the last observation’s `moduleVersion` from `2` to `1` and rerun. Version 2 stays expanded. Each row comes from feeding the accumulated observations into the same evaluator the tests call.
+
 ## Hackathon Track
 
 Primary track: **MemoryAgent**
