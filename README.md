@@ -101,6 +101,18 @@ curl -s http://127.0.0.1:8787/creature/reality/generate \
   -d '{"event":"the agent repeated a mistake and needs to form an anti-pattern"}'
 ```
 
+The response identifies what produced this particular proposal. With no provider key configured, the request above returns these top-level fields.
+
+```json
+{
+  "provider": "deterministic_fallback",
+  "model": "local-spiral-memory-rules",
+  "reason": "missing_qwen_key"
+}
+```
+
+A successful Qwen request reports `provider` as `qwen_cloud`. Check the generation response when comparing runs. The health endpoint describes configuration, and a configured client can still fall back if its budget is exhausted or the request fails. This endpoint returns a proposal in `text`. The [HTTP handler](backend/creature-server.cjs) handles module submission and outcome recording on separate routes. [Provider selection and fallback](backend/qwen-cloud-client.cjs)
+
 ## Run Swift Core Tests
 
 ```bash
